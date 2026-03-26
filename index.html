@@ -66,14 +66,31 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);line-
 .ic.wide{grid-column:1/-1}
 .ic-note{font-size:12px;color:var(--tx2);line-height:1.6;margin-top:4px}
 
-/* 45Q PANEL */
-.fp{padding:20px 0;border-bottom:1px solid var(--brd)}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-top:12px}
-.fc{padding:14px;background:var(--card);border:1px solid var(--brd);border-radius:var(--r);border-left:3px solid var(--seq)}
-.fc h4{font-size:13px;font-weight:700;margin-bottom:4px}
-.fc p{font-size:11px;color:var(--tx2);line-height:1.6}
-.fc .big{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:500;color:var(--gold);margin-top:4px}
-.fc .sm{font-size:10px;color:var(--tx3)}
+/* FEDERAL FRAMEWORK SECTION */
+.fp{padding:28px 0;border-bottom:1px solid var(--brd)}
+.ff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.ff-card{padding:20px;background:var(--card);border:1px solid var(--brd);border-radius:var(--r);display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.ff-card:hover{border-color:var(--brd2)}
+.ff-card.accent-gold{border-left:3px solid var(--gold)}
+.ff-card.accent-blue{border-left:3px solid var(--blue)}
+.ff-card.accent-purple{border-left:3px solid var(--purple)}
+.ff-card h3{font-size:15px;font-weight:700;color:var(--tx);line-height:1.3}
+.ff-card h3 sub{font-size:10px;vertical-align:sub}
+.ff-card p{font-size:12px;color:var(--tx2);line-height:1.7}
+.ff-rates{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.ff-rate{padding:12px;background:var(--card2);border:1px solid var(--brd2);border-radius:var(--r2)}
+.ff-rate-lbl{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx3);margin-bottom:4px}
+.ff-rate-val{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;color:var(--gold)}
+.ff-rate-sub{font-size:10px;color:var(--tx3);margin-top:2px}
+.ff-primacy-box{background:var(--card2);border:1px solid var(--brd2);border-radius:var(--r2);padding:12px;margin-top:4px}
+.ff-primacy-lbl{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.ff-primacy-states{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--tx);letter-spacing:.5px}
+.ff-primacy-states span{color:var(--tx3);margin:0 4px}
+.ff-primacy-more{font-size:11px;color:var(--tx3);margin-top:6px}
+@media(max-width:900px){.ff-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.ff-grid{grid-template-columns:1fr}}
+/* legacy fgrid kept for compat */
+.fgrid{display:none}
 
 /* NAVIGATION */
 .nav{padding:20px 0 0;position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--brd)}
@@ -163,14 +180,64 @@ footer .disc{max-width:700px;margin:0 auto;font-size:10px;color:var(--tx3);line-
 <!-- Info panel -->
 <div class="ip" id="infoPanel"></div>
 
-<!-- 45Q Panel -->
+<!-- Federal Framework & Incentives -->
 <div class="fp">
-  <div class="lbl">Federal Framework — Section 45Q Tax Credit (OBBBA, July 4, 2025)</div>
-  <div class="fgrid">
-    <div class="fc"><h4>Point-Source → Sequestration</h4><div class="big">$85/ton</div><div class="sm">$17 base × 5x PWA multiplier · EOR parity achieved</div></div>
-    <div class="fc"><h4>Direct Air Capture</h4><div class="big">$180/ton</div><div class="sm">$36 base × 5x PWA multiplier · 12-year credit period</div></div>
-    <div class="fc"><h4>Key Provisions</h4><p>Direct pay (5 yrs) · Transferable (except FEOC) · Begin construction by end 2032 · Min: 12,500 t/yr (general), 18,750 t/yr (power), 1,000 t/yr (DAC) · FEOC restrictions for China, Russia, Iran, NK</p></div>
-    <div class="fc"><h4>Class VI Primacy States (6)</h4><p>ND (2018) · WY (2020) · LA (2024) · WV (2025) · AZ (Sep 2025) · TX (Nov 2025)<br>Pursuing: CO (Phase III), AL, AK, MS, NE, OK, UT (Phase I)</p></div>
+  <div class="lbl">Federal Framework &amp; Incentives</div>
+  <div class="ff-grid">
+
+    <!-- Card 1: Section 45Q -->
+    <div class="ff-card accent-gold">
+      <h3>Section 45Q Tax Credit (post-OBBBA)</h3>
+      <p>The One Big Beautiful Bill Act (July 4, 2025) preserved and enhanced the 45Q credit. All end-uses now receive parity at the full sequestration rate. No changes to the credit timeline — facilities must begin construction by end of 2032. Direct pay available for first 5 years. Transferability maintained except to specified foreign entities. FEOC restrictions apply to facilities placed in service after July 4, 2025.</p>
+      <div class="ff-rates">
+        <div class="ff-rate">
+          <div class="ff-rate-lbl">Point-Source Capture</div>
+          <div class="ff-rate-val">$85/ton</div>
+          <div class="ff-rate-sub">$17 base × 5x PWA multiplier</div>
+        </div>
+        <div class="ff-rate">
+          <div class="ff-rate-lbl">Direct Air Capture</div>
+          <div class="ff-rate-val">$180/ton</div>
+          <div class="ff-rate-sub">$36 base × 5x PWA multiplier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: EPA Class VI UIC -->
+    <div class="ff-card accent-gold">
+      <h3>EPA Class VI UIC Program</h3>
+      <p>Under the Safe Drinking Water Act, Class VI wells are exclusively for long-term geologic sequestration of CO<sub>2</sub>. EPA administers permits in non-primacy states; 6 states now have primacy (ND, WY, LA, WV, AZ, TX). Currently ~130+ pending applications at EPA. Primacy states report faster permitting (under 12 months vs. 24+ months at EPA). EPA retains oversight authority and independent enforcement powers even in primacy states.</p>
+      <div class="ff-primacy-box">
+        <div class="ff-primacy-lbl">Current Primacy States</div>
+        <div class="ff-primacy-states">ND<span>·</span>WY<span>·</span>LA<span>·</span>WV<span>·</span>AZ<span>·</span>TX</div>
+        <div class="ff-primacy-more">9 more states in application process</div>
+      </div>
+    </div>
+
+    <!-- Card 3: PHMSA -->
+    <div class="ff-card accent-purple">
+      <h3>PHMSA CO<sub>2</sub> Pipeline Safety (49 CFR 195)</h3>
+      <p>PHMSA issued a comprehensive NPRM (Jan 2025) to strengthen CO<sub>2</sub> pipeline standards — including first-ever gaseous-phase CO<sub>2</sub> regulations, leak detection systems, vapor dispersion analyses, 48-inch minimum cover depth, and emergency response coordination. The rulemaking is under review by the Trump administration. A separate ANPRM (June 2025) seeks feedback on eliminating undue burdens. California has an active pipeline moratorium pending PHMSA final rule. Illinois SAFE CCS Act imposed a 2-year pipeline moratorium (until July 2026).</p>
+    </div>
+
+    <!-- Card 4: EPA Subpart RR -->
+    <div class="ff-card accent-purple">
+      <h3>EPA Subpart RR — GHG Reporting</h3>
+      <p>40 CFR Part 98 Subpart RR requires facilities that inject CO<sub>2</sub> for geologic sequestration to report annually to EPA. Includes Monitoring, Reporting, and Verification (MRV) plan approval. Reports include mass of CO<sub>2</sub> injected, produced, emitted, and sequestered. Critical for 45Q tax credit qualification. EPA has proposed scaling back GHGRP which could complicate net carbon removal demonstrations. Subpart PP covers CO<sub>2</sub> suppliers; Subpart UU covers CO<sub>2</sub> injection.</p>
+    </div>
+
+    <!-- Card 5: NEPA & CAA -->
+    <div class="ff-card accent-blue">
+      <h3>NEPA &amp; Clean Air Act</h3>
+      <p>National Environmental Policy Act review required for federal actions (including Class VI permits issued by EPA, DOE-funded projects). Environmental Impact Statements or Environmental Assessments may be required. Clean Air Act applies to capture facilities — New Source Review/PSD permits for new or modified major sources. Title V operating permits for major facilities. NSPS standards may apply to specific source categories.</p>
+    </div>
+
+    <!-- Card 6: DOE & IIJA -->
+    <div class="ff-card accent-blue">
+      <h3>DOE Programs &amp; IIJA Funding</h3>
+      <p>Infrastructure Investment and Jobs Act (2021) provided $12B+ for CCS: $3.5B for regional DAC hubs, $2.5B for carbon storage validation/testing, $2.1B for CCUS demonstrations, $25M for EPA Class VI administration. CarbonSAFE program for storage site characterization. Regional Carbon Sequestration Partnerships. Note: Trump administration terminated 24 DOE projects in May 2025, generating $3B+ in cited savings.</p>
+    </div>
+
   </div>
 </div>
 
@@ -224,13 +291,13 @@ const R={
 // ─── NORTH DAKOTA ───
 ND:[
 {c:"sequestration",p:"classvi",t:"NDAC 43-05 / NDCC 38-22 — Class VI Program",a:"ND Industrial Commission / DMR",b:"Oldest state Class VI program (primacy Apr 24, 2018). Two-step: Storage Facility Permit (SFP) via NDIC orders + Class VI well permit. Monthly Form 26/26A reporting. 8 permits issued. Pore space amalgamation at SFP stage.",u:"https://www.dmr.nd.gov/dmr/oilgas/ClassVI"},
-{c:"sequestration",p:"state",t:"NDCC 47-31.1 — Pore Space Ownership",a:"ND Legislature",b:"Surface owner owns pore space by statute. Severance PROHIBITED — can be leased but not permanently conveyed. Provides certainty for both landowners and developers. Unique among US states in prohibiting severance.",u:"https://www.legis.nd.gov/"},
-{c:"sequestration",p:"state",t:"Pore Space Amalgamation — 60% Consent Threshold",a:"NDIC",b:"NDIC can force amalgamation when operator has 60% pore space consent. Non-consenting owners compensated. Used for Red Trail Energy and Project Tundra. Analogous to oil/gas unitization.",u:"https://www.dmr.nd.gov/"},
-{c:"sequestration",p:"state",t:"Long-Term Liability Transfer (10-Year Post-Closure)",a:"NDIC / State of North Dakota",b:"After injection ceases, operator maintains site ~10 years. Petitions for certificate of project completion. Title and liability transfer to state. SB 2095 (2009) established short-term admin fund ($0.01/ton) and long-term monitoring fund ($0.07/ton).",u:"https://www.legis.nd.gov/"},
-{c:"sequestration",p:"state",t:"ND CCS Regulations — First in Nation (April 2010)",a:"NDIC",b:"First-ever state CCS regulations — predating federal Class VI rule (Dec 2010). Comprehensive framework: site characterization, permitting, monitoring, reporting, closure. Foundation for primacy application 8 years later.",u:"https://www.dmr.nd.gov/"},
-{c:"sequestration",p:"state",t:"Active CCS Projects — 4 Approved Facilities",a:"NDIC / DMR",b:"Red Trail Energy (180k t/yr ethanol, injecting since Jun 2022, Broom Creek Fm). Project Tundra/Minnkota (4 Mt/yr lignite, Broom Creek & Deadwood). Blue Flint Ethanol (McLean County). 8 Class VI permits total.",u:"https://www.ndic.nd.gov/"},
-{c:"capture",p:"state",t:"ND DEQ — Air Quality Permits for Capture Facilities",a:"ND Dept. of Environmental Quality",b:"Air quality permits for capture/compression. Ethanol plants and lignite coal are primary capture targets. 59 of 64 industrial facilities are 45Q-eligible (92%).",u:"https://deq.nd.gov/"},
-{c:"pipeline",p:"state",t:"CO₂ Pipeline Regulation & Summit Controversy",a:"NDIC / ND Public Service Commission",b:"ND regulates CO₂ pipelines. Summit Carbon Solutions proposed terminus in ND for 2,500-mile pipeline. Cross-border tensions with SD after eminent domain ban. ND generally supportive of CCS infrastructure.",u:"https://www.psc.nd.gov/"},
+{c:"sequestration",p:"state",t:"NDCC 47-31.1 — Pore Space Ownership",a:"ND Legislature",b:"Surface owner owns pore space by statute. Severance PROHIBITED — can be leased but not permanently conveyed. Provides certainty for both landowners and developers. Unique among US states in prohibiting severance.",u:"https://www.ndlegis.gov/cencode/t47c31.html"},
+{c:"sequestration",p:"state",t:"Pore Space Amalgamation — 60% Consent Threshold",a:"NDIC",b:"NDIC can force amalgamation when operator has 60% pore space consent. Non-consenting owners compensated. Used for Red Trail Energy and Project Tundra. Analogous to oil/gas unitization.",u:"https://www.dmr.nd.gov/dmr/oilgas/ClassVI"},
+{c:"sequestration",p:"state",t:"Long-Term Liability Transfer (10-Year Post-Closure)",a:"NDIC / State of North Dakota",b:"After injection ceases, operator maintains site ~10 years. Petitions for certificate of project completion. Title and liability transfer to state. SB 2095 (2009) established short-term admin fund ($0.01/ton) and long-term monitoring fund ($0.07/ton).",u:"https://ndlegis.gov/assembly/61-2009/regular/bill-overview/bo2095.html"},
+{c:"sequestration",p:"state",t:"ND CCS Regulations — First in Nation (April 2010)",a:"NDIC",b:"First-ever state CCS regulations — predating federal Class VI rule (Dec 2010). Comprehensive framework: site characterization, permitting, monitoring, reporting, closure. Foundation for primacy application 8 years later.",u:"https://www.dmr.nd.gov/dmr/oilgas/ClassVI"},
+{c:"sequestration",p:"state",t:"Active CCS Projects — 4 Approved Facilities",a:"NDIC / DMR",b:"Red Trail Energy (180k t/yr ethanol, injecting since Jun 2022, Broom Creek Fm). Project Tundra/Minnkota (4 Mt/yr lignite, Broom Creek & Deadwood). Blue Flint Ethanol (McLean County). 8 Class VI permits total.",u:"https://www.dmr.nd.gov/dmr/oilgas/ClassVI"},
+{c:"capture",p:"state",t:"ND DEQ — Air Quality Permits for Capture Facilities",a:"ND Dept. of Environmental Quality",b:"Air quality permits for capture/compression. Ethanol plants and lignite coal are primary capture targets. 59 of 64 industrial facilities are 45Q-eligible (92%).",u:"https://deq.nd.gov/aq/permitting/"},
+{c:"pipeline",p:"state",t:"CO₂ Pipeline Regulation & Summit Controversy",a:"NDIC / ND Public Service Commission",b:"ND regulates CO₂ pipelines. Summit Carbon Solutions proposed terminus in ND for 2,500-mile pipeline. Cross-border tensions with SD after eminent domain ban. ND generally supportive of CCS infrastructure.",u:"https://www.psc.nd.gov/jurisdictions/pipeline-safety"},
 {c:"capture",p:"federal",t:"DOE CarbonSAFE Program / PCOR Partnership",a:"U.S. DOE / NETL / UND",b:"Extensive ND storage characterization. PCOR Partnership (Energy & Environmental Research Center, UND). Project Tundra Phase III DOE funding. Note: Trump admin terminated 24 DOE CCS projects May 2025.",u:"https://www.energy.gov/fecm/carbon-storage-assurance-facility-enterprise-carbonsafe"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. ND primacy + pore space statute + liability transfer + 45Q = most complete US CCS investment environment. Red Trail among early 45Q claimants.",u:"https://www.irs.gov/instructions/i8933"},
 {c:"sequestration",p:"federal",t:"EPA 40 CFR 146 Subpart H — Class VI Standards",a:"EPA",b:"Federal minimums: site characterization, AoR modeling, well construction, MIT, monitoring, emergency response, plugging, PISC (50-year default). ND program meets or exceeds.",u:"https://www.epa.gov/uic/class-vi-wells-used-geologic-sequestration-co2"},
@@ -238,69 +305,69 @@ ND:[
 // ─── WYOMING ───
 WY:[
 {c:"sequestration",p:"classvi",t:"WDEQ Water Quality Division — Class VI Program",a:"Wyoming DEQ",b:"Primacy Sep 3, 2020. WDEQ administers Class VI permits under UIC program. 9 permits issued for construction (1 authorized to inject). First 3 permits Dec 2023 (Frontier Carbon Solutions). Two-phase: construction/drilling/testing, then unitization + injection authorization.",u:"https://deq.wyoming.gov/water-quality/groundwater/uic/class-vi/"},
-{c:"sequestration",p:"state",t:"HB 89 (2008) — Pore Space Ownership",a:"WY Legislature",b:"Surface owner owns pore space. Unlike ND, Wyoming ALLOWS severance — pore space can be separately conveyed. Provides flexibility for CCS developers to acquire storage rights directly.",u:"https://www.wyoleg.gov/"},
-{c:"sequestration",p:"state",t:"HB 57 (2009) — Mineral Rights Primacy Over Pore Space",a:"WY Legislature",b:"Mineral rights take precedence over pore space rights. CCS operations must not interfere with existing mineral development. Oil and Gas Conservation Commission determines conflicts.",u:"https://www.wyoleg.gov/"},
-{c:"sequestration",p:"state",t:"HB 80 (2009) — Unitization (80% Consent)",a:"WY Legislature / WY Oil & Gas Conservation Commission",b:"80% of pore space ownership within proposed unit area must consent to unitization plan. Higher threshold than ND (60%). Unitization order sought after well construction/testing.",u:"https://www.wyoleg.gov/"},
-{c:"sequestration",p:"state",t:"SF 47 (2022) — Liability Transfer (20 Years Post-Closure)",a:"WY Legislature",b:"State assumes liability 20 years after injection ceases, if: full compliance, no pending claims, no expansion expected, no threat to health/safety/environment/USDW, all wells plugged. Liability CAPPED at Geologic Sequestration Special Revenue Account balance.",u:"https://www.wyoleg.gov/"},
-{c:"sequestration",p:"state",t:"HB 17 (2010) — Geologic Sequestration Special Revenue Account",a:"WY Legislature",b:"Trust fund for post-closure monitoring, maintenance, verification. Fees paid by permit holders (per ton of CO₂ or lump sum). Funds long-term state stewardship after liability transfer.",u:"https://www.wyoleg.gov/"},
-{c:"sequestration",p:"state",t:"WY Pipeline Corridor Initiative",a:"State of Wyoming",b:"Wyoming positioned as corridor for regional CO₂ transport. Pipeline infrastructure planning for Rock Springs Uplift and other storage targets. Complements Class VI primacy.",u:"https://www.wyo.gov/"},
-{c:"capture",p:"state",t:"WDEQ Air Quality Division — Capture Facility Permits",a:"Wyoming DEQ",b:"Air quality permits for capture facilities. 10 coal power plants (all 45Q-eligible), ethanol, industrial sources. NSR/PSD under state delegation.",u:"https://deq.wyoming.gov/"},
-{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195 — CO₂ Pipeline Safety",a:"PHMSA / DOT",b:"Federal pipeline safety. NPRM (Jan 2025) proposes enhanced CO₂ standards including gaseous-phase regs. Wyoming has growing CO₂ pipeline infrastructure.",u:"https://www.phmsa.dot.gov/"},
+{c:"sequestration",p:"state",t:"HB 89 (2008) — Pore Space Ownership",a:"WY Legislature",b:"Surface owner owns pore space. Unlike ND, Wyoming ALLOWS severance — pore space can be separately conveyed. Provides flexibility for CCS developers to acquire storage rights directly.",u:"https://wyoleg.gov/Legislation/2008/HB0089"},
+{c:"sequestration",p:"state",t:"HB 57 (2009) — Mineral Rights Primacy Over Pore Space",a:"WY Legislature",b:"Mineral rights take precedence over pore space rights. CCS operations must not interfere with existing mineral development. Oil and Gas Conservation Commission determines conflicts.",u:"https://www.wyoleg.gov/Legislation/2009/HB0057"},
+{c:"sequestration",p:"state",t:"HB 80 (2009) — Unitization (80% Consent)",a:"WY Legislature / WY Oil & Gas Conservation Commission",b:"80% of pore space ownership within proposed unit area must consent to unitization plan. Higher threshold than ND (60%). Unitization order sought after well construction/testing.",u:"https://www.wyoleg.gov/Legislation/2009/HB0080"},
+{c:"sequestration",p:"state",t:"SF 47 (2022) — Liability Transfer (20 Years Post-Closure)",a:"WY Legislature",b:"State assumes liability 20 years after injection ceases, if: full compliance, no pending claims, no expansion expected, no threat to health/safety/environment/USDW, all wells plugged. Liability CAPPED at Geologic Sequestration Special Revenue Account balance.",u:"https://www.wyoleg.gov/Legislation/2022/SF0047"},
+{c:"sequestration",p:"state",t:"HB 17 (2010) — Geologic Sequestration Special Revenue Account",a:"WY Legislature",b:"Trust fund for post-closure monitoring, maintenance, verification. Fees paid by permit holders (per ton of CO₂ or lump sum). Funds long-term state stewardship after liability transfer.",u:"https://wyoleg.gov/Legislation/2010/HB0017"},
+{c:"sequestration",p:"state",t:"WY Pipeline Corridor Initiative",a:"State of Wyoming",b:"Wyoming positioned as corridor for regional CO₂ transport. Pipeline infrastructure planning for Rock Springs Uplift and other storage targets. Complements Class VI primacy.",u:"https://deq.wyoming.gov/water-quality/groundwater/uic/class-vi/"},
+{c:"capture",p:"state",t:"WDEQ Air Quality Division — Capture Facility Permits",a:"Wyoming DEQ",b:"Air quality permits for capture facilities. 10 coal power plants (all 45Q-eligible), ethanol, industrial sources. NSR/PSD under state delegation.",u:"https://deq.wyoming.gov/aqd/"},
+{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195 — CO₂ Pipeline Safety",a:"PHMSA / DOT",b:"Federal pipeline safety. NPRM (Jan 2025) proposes enhanced CO₂ standards including gaseous-phase regs. Wyoming has growing CO₂ pipeline infrastructure.",u:"https://www.phmsa.dot.gov/pipeline/annotated-regulations/49-cfr-195"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. Wyoming's complete legislative framework (5 CCS bills + primacy + liability transfer) makes it among the most attractive states for 45Q projects.",u:"https://www.irs.gov/instructions/i8933"},
 ],
 // ─── LOUISIANA ───
 LA:[
-{c:"sequestration",p:"classvi",t:"LAC 43:XVII — Class VI UIC Rules (LDCE)",a:"Louisiana Dept. of Conservation & Energy",b:"Statewide Order 29-N-6. Comprehensive permit per LAC 43:XVII.3605-3611. Standard 2-year processing. Quarterly injection reports. 24-hour incident reporting. 13 permits issued since primacy.",u:"https://www.dnr.louisiana.gov/"},
-{c:"sequestration",p:"state",t:"Geologic Sequestration of CO₂ Act (R.S. 30:1101 et seq.)",a:"Louisiana Legislature",b:"Act 517 (2009) — foundation statute. Commissioner of Conservation approval. CO₂ Geologic Storage Trust Fund. Reservoir suitability determination.",u:"https://legis.la.gov/"},
-{c:"sequestration",p:"state",t:"Liability Transfer (R.S. 30:1109)",a:"LDCE",b:"Operator transfers long-term liability to state: trust fund funded, technical requirements met, LDCE certifies closure. State assumes monitoring/remediation/third-party claims. Upheld by Fifth Circuit (Deep South v. EPA, 2025).",u:"https://legis.la.gov/"},
-{c:"sequestration",p:"state",t:"Class VI Moratorium — EO JML 25-119 (Oct 2025)",a:"Governor Jeff Landry",b:"Indefinite moratorium on NEW Class VI applications after Oct 15, 2025. 5 priority projects proceeding (Hackberry, Capio Sherburne, others). LDCE Guidance B-2025-01 establishes review criteria.",u:"https://gov.louisiana.gov/"},
-{c:"sequestration",p:"state",t:"Acts 407, 414, 458 (2025 Session)",a:"Louisiana Legislature",b:"Act 407: local government consideration. Act 414: Landowner Bill of Rights for Geologic Sequestration. Act 458: permitting transparency. Enhanced public participation beyond federal minimums.",u:"https://legis.la.gov/"},
-{c:"sequestration",p:"state",t:"Pore Space — La. Civil Code Art. 490",a:"Louisiana Courts",b:"Surface owner owns 'everything above and below.' Litigation ongoing: Save My Louisiana v. State challenges constitutionality of CCS on unwilling landowners' property.",u:"https://legis.la.gov/"},
-{c:"pipeline",p:"state",t:"Eminent Domain — Common Carrier Restriction (June 2025)",a:"Louisiana Legislature",b:"Eminent domain restricted to 'common carrier' CO₂ pipelines only. Excludes dedicated shipper pipelines. Additional pending bills: HB 7 (eliminate entirely), HB 5 (parish opt-out).",u:"https://legis.la.gov/"},
-{c:"pipeline",p:"state",t:"Coastal Use Permits for CCS Infrastructure",a:"LDCE / Coastal Management",b:"CCS projects in coastal zone require Coastal Use Permits. Recently challenged in Sierra Club v. LDNR. USFWS coordination for threatened/endangered species.",u:"https://www.dnr.louisiana.gov/"},
-{c:"capture",p:"state",t:"LDEQ Air Quality Permits",a:"Louisiana DEQ",b:"Title V operating permits. Toxic Air Pollutant limits. LPDES water discharge permits. Waste permits for captured impurities.",u:"https://www.deq.louisiana.gov/"},
+{c:"sequestration",p:"classvi",t:"LAC 43:XVII — Class VI UIC Rules (LDCE)",a:"Louisiana Dept. of Conservation & Energy",b:"Statewide Order 29-N-6. Comprehensive permit per LAC 43:XVII.3605-3611. Standard 2-year processing. Quarterly injection reports. 24-hour incident reporting. 13 permits issued since primacy.",u:"https://www.dce.louisiana.gov/page/Class-VI"},
+{c:"sequestration",p:"state",t:"Geologic Sequestration of CO₂ Act (R.S. 30:1101 et seq.)",a:"Louisiana Legislature",b:"Act 517 (2009) — foundation statute. Commissioner of Conservation approval. CO₂ Geologic Storage Trust Fund. Reservoir suitability determination.",u:"https://legis.la.gov/legis/Law.aspx?d=670787"},
+{c:"sequestration",p:"state",t:"Liability Transfer (R.S. 30:1109)",a:"LDCE",b:"Operator transfers long-term liability to state: trust fund funded, technical requirements met, LDCE certifies closure. State assumes monitoring/remediation/third-party claims. Upheld by Fifth Circuit (Deep South v. EPA, 2025).",u:"https://legis.la.gov/Legis/Law.aspx?d=670795"},
+{c:"sequestration",p:"state",t:"Class VI Moratorium — EO JML 25-119 (Oct 2025)",a:"Governor Jeff Landry",b:"Indefinite moratorium on NEW Class VI applications after Oct 15, 2025. 5 priority projects proceeding (Hackberry, Capio Sherburne, others). LDCE Guidance B-2025-01 establishes review criteria.",u:"https://gov.louisiana.gov/index.cfm/newsroom/category/11"},
+{c:"sequestration",p:"state",t:"Acts 407, 414, 458 (2025 Session)",a:"Louisiana Legislature",b:"Act 407: local government consideration. Act 414: Landowner Bill of Rights for Geologic Sequestration. Act 458: permitting transparency. Enhanced public participation beyond federal minimums.",u:"https://legis.la.gov/legis/BillSearch.aspx"},
+{c:"sequestration",p:"state",t:"Pore Space — La. Civil Code Art. 490",a:"Louisiana Courts",b:"Surface owner owns 'everything above and below.' Litigation ongoing: Save My Louisiana v. State challenges constitutionality of CCS on unwilling landowners' property.",u:"https://legis.la.gov/legis/Law.aspx?d=670787"},
+{c:"pipeline",p:"state",t:"Eminent Domain — Common Carrier Restriction (June 2025)",a:"Louisiana Legislature",b:"Eminent domain restricted to 'common carrier' CO₂ pipelines only. Excludes dedicated shipper pipelines. Additional pending bills: HB 7 (eliminate entirely), HB 5 (parish opt-out).",u:"https://legis.la.gov/legis/BillSearch.aspx"},
+{c:"pipeline",p:"state",t:"Coastal Use Permits for CCS Infrastructure",a:"LDCE / Coastal Management",b:"CCS projects in coastal zone require Coastal Use Permits. Recently challenged in Sierra Club v. LDNR. USFWS coordination for threatened/endangered species.",u:"https://www.dnr.louisiana.gov/page/applying-for-a-coastal-use-permit"},
+{c:"capture",p:"state",t:"LDEQ Air Quality Permits",a:"Louisiana DEQ",b:"Title V operating permits. Toxic Air Pollutant limits. LPDES water discharge permits. Waste permits for captured impurities.",u:"https://deq.louisiana.gov/page/air-permits"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. Combined with LA liability transfer = strongest Gulf Coast incentive stack.",u:"https://www.irs.gov/instructions/i8933"},
-{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195",a:"PHMSA / DOT",b:"Federal pipeline safety. 2020 Satartia, MS rupture (45 hospitalized) informed NPRM. LA has extensive existing CO₂ EOR infrastructure.",u:"https://www.phmsa.dot.gov/"},
+{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195",a:"PHMSA / DOT",b:"Federal pipeline safety. 2020 Satartia, MS rupture (45 hospitalized) informed NPRM. LA has extensive existing CO₂ EOR infrastructure.",u:"https://www.phmsa.dot.gov/pipeline/annotated-regulations/49-cfr-195"},
 ],
 // ─── WEST VIRGINIA ───
 WV:[
-{c:"sequestration",p:"classvi",t:"47 CSR 13 — Class VI UIC Program (WVDEP)",a:"WV Dept. of Environmental Protection",b:"Primacy effective Mar 28, 2025. WVDEP administers Class VI. Application submitted May 1, 2024 — approved in 8 months (fastest ever). 2 CCS projects (3 wells) transferred from EPA. Trump EPA removed Biden-era EJ provisions.",u:"https://dep.wv.gov/"},
-{c:"sequestration",p:"state",t:"WVDEP–WVGES MOU for Seismicity Review",a:"WVDEP / WV Geological & Economic Survey",b:"MOU requires WVGES to review all Class VI applications for geologic matters including induced seismicity. No permit considered until WVGES review completed.",u:"https://dep.wv.gov/"},
-{c:"sequestration",p:"state",t:"Pore Space & Liability — Legislative Gaps",a:"WV Legislature",b:"Pore space ownership not explicitly addressed by statute — 'subsurface trespass' concerns identified. No state liability transfer mechanism. WVDEP acknowledged these topics exceed UIC scope and require legislative action.",u:"https://www.wvlegislature.gov/"},
+{c:"sequestration",p:"classvi",t:"47 CSR 13 — Class VI UIC Program (WVDEP)",a:"WV Dept. of Environmental Protection",b:"Primacy effective Mar 28, 2025. WVDEP administers Class VI. Application submitted May 1, 2024 — approved in 8 months (fastest ever). 2 CCS projects (3 wells) transferred from EPA. Trump EPA removed Biden-era EJ provisions.",u:"https://apps.sos.wv.gov/adlaw/csr/rule.aspx?rule=47-13"},
+{c:"sequestration",p:"state",t:"WVDEP–WVGES MOU for Seismicity Review",a:"WVDEP / WV Geological & Economic Survey",b:"MOU requires WVGES to review all Class VI applications for geologic matters including induced seismicity. No permit considered until WVGES review completed.",u:"https://dep.wv.gov/wvges/"},
+{c:"sequestration",p:"state",t:"Pore Space & Liability — Legislative Gaps",a:"WV Legislature",b:"Pore space ownership not explicitly addressed by statute — 'subsurface trespass' concerns identified. No state liability transfer mechanism. WVDEP acknowledged these topics exceed UIC scope and require legislative action.",u:"https://apps.sos.wv.gov/adlaw/csr/"},
 {c:"sequestration",p:"state",t:"Primacy Challenge — 4th Circuit",a:"WV Surface Owners' Rights Organization",b:"Challenge filed Apr 11, 2025 (WV Surface Owners' Rights Org v. Zeldin, No. 25-1384). Concerns about staffing, resources, expertise. Briefing began mid-2025. Likely to be upheld based on Louisiana precedent.",u:"https://www.ca4.uscourts.gov/"},
-{c:"capture",p:"state",t:"WVDEP Air Quality Program",a:"WVDEP Division of Air Quality",b:"Air permits for capture facilities. Coal power plants, petrochemical, manufacturing CCS targets. West Virginia Industrial Energy Consumers advocacy for CCS incentives.",u:"https://dep.wv.gov/daq/"},
+{c:"capture",p:"state",t:"WVDEP Air Quality Program",a:"WVDEP Division of Air Quality",b:"Air permits for capture facilities. Coal power plants, petrochemical, manufacturing CCS targets. West Virginia Industrial Energy Consumers advocacy for CCS incentives.",u:"https://dep.wv.gov/daq"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. WV coal power and industrial facilities are primary 45Q targets. Primacy expected to accelerate CCS investment in Appalachian Basin.",u:"https://www.irs.gov/instructions/i8933"},
-{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195",a:"PHMSA / DOT",b:"Federal CO₂ pipeline safety standards apply. Pipeline infrastructure development anticipated as CCS projects advance in WV.",u:"https://www.phmsa.dot.gov/"},
+{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195",a:"PHMSA / DOT",b:"Federal CO₂ pipeline safety standards apply. Pipeline infrastructure development anticipated as CCS projects advance in WV.",u:"https://www.phmsa.dot.gov/pipeline/annotated-regulations/49-cfr-195"},
 ],
 // ─── ARIZONA ───
 AZ:[
-{c:"sequestration",p:"classvi",t:"ADEQ — Class VI UIC Program (All UIC Classes)",a:"Arizona DEQ",b:"Primacy Sep 10, 2025 — 5th state. UNIQUE: first state to receive ALL UIC well classes simultaneously (including Class VI). No existing Class VI applications at time of primacy. EPA oversight except Indian lands.",u:"https://azdeq.gov/"},
-{c:"sequestration",p:"state",t:"CCS Regulatory Framework — Early Development",a:"ADEQ / AZ Legislature",b:"No comprehensive CCS-specific legislation yet. Pore space not explicitly addressed. No liability transfer mechanism. Framework being built concurrently with first Class VI applications. AZ Water Quality Assurance Revolving Fund for UIC.",u:"https://azdeq.gov/"},
-{c:"capture",p:"state",t:"ADEQ Air Quality Permits",a:"ADEQ / Air Quality Division",b:"Air quality permits for capture facilities. Growing interest in DAC (Direct Air Capture) in Arizona desert — favorable geography, solar energy potential. Title V permits for major sources.",u:"https://azdeq.gov/"},
-{c:"sequestration",p:"state",t:"DAC Potential — Arizona Desert Geography",a:"ADEQ / DOE",b:"Arizona's arid climate and abundant solar energy make it potentially attractive for DAC projects ($180/ton 45Q credit). DOE DAC Hub program interest. Large land availability. Early-stage development.",u:"https://www.energy.gov/"},
+{c:"sequestration",p:"classvi",t:"ADEQ — Class VI UIC Program (All UIC Classes)",a:"Arizona DEQ",b:"Primacy Sep 10, 2025 — 5th state. UNIQUE: first state to receive ALL UIC well classes simultaneously (including Class VI). No existing Class VI applications at time of primacy. EPA oversight except Indian lands.",u:"https://azdeq.gov/UIC"},
+{c:"sequestration",p:"state",t:"CCS Regulatory Framework — Early Development",a:"ADEQ / AZ Legislature",b:"No comprehensive CCS-specific legislation yet. Pore space not explicitly addressed. No liability transfer mechanism. Framework being built concurrently with first Class VI applications. AZ Water Quality Assurance Revolving Fund for UIC.",u:"https://azdeq.gov/UIC"},
+{c:"capture",p:"state",t:"ADEQ Air Quality Permits",a:"ADEQ / Air Quality Division",b:"Air quality permits for capture facilities. Growing interest in DAC (Direct Air Capture) in Arizona desert — favorable geography, solar energy potential. Title V permits for major sources.",u:"https://azdeq.gov/air-permits-comp"},
+{c:"sequestration",p:"state",t:"DAC Potential — Arizona Desert Geography",a:"ADEQ / DOE",b:"Arizona's arid climate and abundant solar energy make it potentially attractive for DAC projects ($180/ton 45Q credit). DOE DAC Hub program interest. Large land availability. Early-stage development.",u:"https://www.energy.gov/oced/DACHubs"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. Arizona particularly positioned for DAC projects. Primacy enables state-level permitting efficiency.",u:"https://www.irs.gov/instructions/i8933"},
 ],
 // ─── TEXAS ───
 TX:[
-{c:"sequestration",p:"classvi",t:"16 TAC Chapter 5 — Class VI UIC Permit (RRC)",a:"Railroad Commission of Texas",b:"Class VI under RRC primacy (eff. Dec 15, 2025). ~6-month permit-to-drill + ~6-month injection auth. 18 apps transferred from EPA. Special Injection Permits unit. $1.93M EPA grant. 25 permits targeted in first 2 years.",u:"https://www.rrc.texas.gov/"},
-{c:"sequestration",p:"state",t:"Texas Water Code §27.041 — HB 1284 (2021)",a:"Texas Legislature / RRC",b:"Consolidated all CO₂ injection well jurisdiction under RRC. Previously split with TCEQ. Directed RRC to seek primacy. Foundation statute for TX CCS.",u:"https://statutes.capitol.texas.gov/"},
-{c:"sequestration",p:"state",t:"Natural Resources Code Ch. 120 — Geologic Storage",a:"RRC",b:"Geologic storage facility permits. Anthropogenic CO₂ Storage Trust Fund. Site closure plan, financial assurance, post-injection monitoring. RRC oversight throughout.",u:"https://statutes.capitol.texas.gov/"},
+{c:"sequestration",p:"classvi",t:"16 TAC Chapter 5 — Class VI UIC Permit (RRC)",a:"Railroad Commission of Texas",b:"Class VI under RRC primacy (eff. Dec 15, 2025). ~6-month permit-to-drill + ~6-month injection auth. 18 apps transferred from EPA. Special Injection Permits unit. $1.93M EPA grant. 25 permits targeted in first 2 years.",u:"https://www.rrc.texas.gov/oil-and-gas/applications-and-permits/injection-storage-permits/co2-storage/"},
+{c:"sequestration",p:"state",t:"Texas Water Code §27.041 — HB 1284 (2021)",a:"Texas Legislature / RRC",b:"Consolidated all CO₂ injection well jurisdiction under RRC. Previously split with TCEQ. Directed RRC to seek primacy. Foundation statute for TX CCS.",u:"https://statutes.capitol.texas.gov/Docs/WA/htm/WA.27.htm"},
+{c:"sequestration",p:"state",t:"Natural Resources Code Ch. 120 — Geologic Storage",a:"RRC",b:"Geologic storage facility permits. Anthropogenic CO₂ Storage Trust Fund. Site closure plan, financial assurance, post-injection monitoring. RRC oversight throughout.",u:"https://statutes.capitol.texas.gov/Docs/NR/htm/NR.120.htm"},
 {c:"sequestration",p:"state",t:"Pore Space — Myers-Woodward (TX Sup. Ct. May 2025)",a:"Texas Supreme Court",b:"Surface owner controls pore space unless expressly conveyed. SB 2107 (codification + forced pooling + 10-yr liability transfer) died in committee. No statute, no pooling mechanism yet.",u:"https://natlawreview.com/article/texas-ccs-landscape-shifts-class-vi-primacy-and-clearer-pore-space-ownership-rules"},
-{c:"capture",p:"state",t:"TCEQ Air Quality Permits",a:"Texas Commission on Environmental Quality",b:"NSR, PSD for major sources, Title V operating permits. TCEQ retains air/water/waste enforcement even after RRC Class VI primacy.",u:"https://www.tceq.texas.gov/"},
-{c:"pipeline",p:"state",t:"CO₂ Pipeline Regulation (RRC)",a:"RRC",b:"RRC regulates intrastate CO₂ pipelines. Eminent domain available for common carrier CO₂ pipelines — no legislative ban (unlike SD). No CO₂-specific pipeline siting statute.",u:"https://www.rrc.texas.gov/"},
+{c:"capture",p:"state",t:"TCEQ Air Quality Permits",a:"Texas Commission on Environmental Quality",b:"NSR, PSD for major sources, Title V operating permits. TCEQ retains air/water/waste enforcement even after RRC Class VI primacy.",u:"https://www.tceq.texas.gov/permitting/air"},
+{c:"pipeline",p:"state",t:"CO₂ Pipeline Regulation (RRC)",a:"RRC",b:"RRC regulates intrastate CO₂ pipelines. Eminent domain available for common carrier CO₂ pipelines — no legislative ban (unlike SD). No CO₂-specific pipeline siting statute.",u:"https://www.rrc.texas.gov/pipeline-safety/"},
 {c:"capture",p:"federal",t:"Clean Air Act — NSR/PSD",a:"EPA / TCEQ",b:"NSR/PSD permits demonstrating BACT. TCEQ administers under delegation. GHG reporting under 40 CFR Part 98.",u:"https://www.epa.gov/nsr"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. TX's vast geology + primacy + 45Q = massive CCS investment potential. Gulf Coast industrial corridor is primary target.",u:"https://www.irs.gov/instructions/i8933"},
-{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195",a:"PHMSA / DOT",b:"Federal CO₂ pipeline safety. NPRM (Jan 2025) under Trump admin review. TX has significant existing CO₂ EOR pipeline infrastructure.",u:"https://www.phmsa.dot.gov/"},
+{c:"pipeline",p:"federal",t:"PHMSA 49 CFR Part 195",a:"PHMSA / DOT",b:"Federal CO₂ pipeline safety. NPRM (Jan 2025) under Trump admin review. TX has significant existing CO₂ EOR pipeline infrastructure.",u:"https://www.phmsa.dot.gov/pipeline/annotated-regulations/49-cfr-195"},
 {c:"sequestration",p:"federal",t:"EPA 40 CFR 146 Subpart H + Subpart RR",a:"EPA",b:"Class VI federal minimums. Subpart RR: MRV plan, annual CO₂ mass balance reporting. Critical for 45Q substantiation. TX RRC program must meet or exceed.",u:"https://www.epa.gov/uic/class-vi-wells-used-geologic-sequestration-co2"},
 ],
 // ─── CALIFORNIA ───
 CA:[
 {c:"sequestration",p:"classvi",t:"EPA Region 9 — Class VI UIC Permits",a:"EPA Region 9",b:"CA has NOT applied for primacy. ~20 pending Class VI applications. Second-largest EPA backlog after TX. SB 905 raised primacy question but left unresolved.",u:"https://www.epa.gov/uic/class-vi-wells-used-geologic-sequestration-co2"},
-{c:"sequestration",p:"state",t:"SB 905 — CCS Regulatory Framework (2022)",a:"California Legislature",b:"Foundation statute. Authorized CARB, CNRA, DOC to develop rules. Safety/viability standards. Geologic Carbon Sequestration Group: 1,000+ year integrity modeling. CO₂ pipeline moratorium pending PHMSA.",u:"https://leginfo.legislature.ca.gov/"},
+{c:"sequestration",p:"state",t:"SB 905 — CCS Regulatory Framework (2022)",a:"California Legislature",b:"Foundation statute. Authorized CARB, CNRA, DOC to develop rules. Safety/viability standards. Geologic Carbon Sequestration Group: 1,000+ year integrity modeling. CO₂ pipeline moratorium pending PHMSA.",u:"https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB905"},
 {c:"sequestration",p:"state",t:"LCFS CCS Protocol — Permanence Certification",a:"CARB",b:"17 CCR §95480-95503. Site characterization, risk assessment, third-party review, quarterly reporting. Credits at capture facility, not storage site. DAC eligible regardless of location.",u:"https://ww2.arb.ca.gov/resources/documents/carbon-capture-and-sequestration-project-application"},
 {c:"capture",p:"state",t:"LCFS Amendments (July 2025) — CI Benchmarks",a:"CARB",b:"30% CI by 2030, 90% by 2045 (from 2010). 9% stepdown 2025. Automatic Acceleration Mechanism. LCFS credits: $50-200+/ton historically. CCS-derived fuels excluded from fossil H₂ phaseout by 2035.",u:"https://ww2.arb.ca.gov/our-work/programs/low-carbon-fuel-standard"},
 {c:"capture",p:"state",t:"AB 32 / Cap-and-Trade Program",a:"CARB",b:"CCS eligible compliance pathway. Carbon allowance prices create additional driver. 'Real, permanent, additional, quantifiable, verifiable, enforceable.'",u:"https://ww2.arb.ca.gov/our-work/programs/cap-and-trade-program"},
-{c:"pipeline",p:"state",t:"SB 905 — CO₂ Pipeline Moratorium",a:"California Legislature / CNRA",b:"Prohibits intrastate CO₂ pipeline operation until PHMSA concludes rulemaking. Critical bottleneck for 100 Mt/yr target. CNRA developing state framework.",u:"https://leginfo.legislature.ca.gov/"},
+{c:"pipeline",p:"state",t:"SB 905 — CO₂ Pipeline Moratorium",a:"California Legislature / CNRA",b:"Prohibits intrastate CO₂ pipeline operation until PHMSA concludes rulemaking. Critical bottleneck for 100 Mt/yr target. CNRA developing state framework.",u:"https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB905"},
 {c:"sequestration",p:"state",t:"CalGEM — Geologic Energy Management",a:"CA Dept. of Conservation",b:"Oversees oil/gas including CO₂-EOR (Class II). Storage potential: Central Valley, offshore basins. AB 1925 storage assessment.",u:"https://www.conservation.ca.gov/calgem/"},
 {c:"sequestration",p:"state",t:"2022 Scoping Plan — 100 Mt/yr CCS by 2045",a:"CARB",b:"CCS = ~25% of net-zero portfolio. Despite target, zero operating CCS projects. Primary barrier: incomplete regulatory framework + pipeline moratorium.",u:"https://ww2.arb.ca.gov/our-work/programs/ab-32-climate-change-scoping-plan"},
 {c:"capture",p:"state",t:"CEQA — Environmental Review",a:"Lead Agency",b:"Full EIR likely for CCS facilities/pipelines. Significant addition to federal NEPA. CEQA litigation on LCFS amendments.",u:"https://opr.ca.gov/ceqa/"},
@@ -311,34 +378,34 @@ IL:[
 {c:"sequestration",p:"classvi",t:"EPA Region 5 — Class VI UIC Permits",a:"EPA Region 5",b:"IL NOT pursuing primacy. ADM Decatur received Class VI permits from EPA (Dec 2014 — among first nationwide). SAFE CCS Act keeps EPA as Class VI authority + adds state layer.",u:"https://www.epa.gov/uic/class-vi-wells-used-geologic-sequestration-co2"},
 {c:"sequestration",p:"state",t:"SAFE CCS Act (eff. Jan 1, 2025)",a:"Illinois Legislature / IL EPA",b:"State permit ON TOP of federal Class VI. 75% landowner consent. Unitization via IDNR for holdouts. Operator retains ALL liability. Financial assurance. Water resource evaluation. Long-term monitoring.",u:"https://epa.illinois.gov/about-us/rules-regs/new-and-proposed-rules/illinois-safe-carbon-capture-sequestration-act.html"},
 {c:"pipeline",p:"state",t:"CO₂ Transportation Act (220 ILCS 75)",a:"Illinois Commerce Commission",b:"ICC certificate of authority required. 2-year pipeline moratorium (until PHMSA finalizes or ~Jul 2026). 2025 bills to allow post-Jul 2026 regardless.",u:"https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=3379&ChapterID=23"},
-{c:"sequestration",p:"state",t:"Champaign County CCS Moratorium (Jan 2025)",a:"Champaign County Board",b:"12-month moratorium near Mahomet Aquifer. ADM Decatur CO₂ leak (2024) prompted local restrictions. HB 5874 sought statewide sole-source aquifer prohibition (not enacted).",u:"https://co.champaign.il.us/"},
-{c:"sequestration",p:"state",t:"Emergency Response — IEMA Authority",a:"IL Emergency Management Agency",b:"SAFE CCS Act assigns emergency response to IEMA. Detailed operator plans required. Enhanced training/oversight per Satartia lessons.",u:"https://epa.illinois.gov/"},
-{c:"sequestration",p:"state",t:"Illinois Basin Storage — ~150 Gt",a:"IL State Geological Survey",b:"Mt. Simon Sandstone: 2,000-7,000 ft, Eau Claire Shale seal. ADM demonstrated 1 Mt+ successful injection. CarbonSAFE/RCSP characterization.",u:"https://isgs.illinois.edu/"},
+{c:"sequestration",p:"state",t:"Champaign County CCS Moratorium (Jan 2025)",a:"Champaign County Board",b:"12-month moratorium near Mahomet Aquifer. ADM Decatur CO₂ leak (2024) prompted local restrictions. HB 5874 sought statewide sole-source aquifer prohibition (not enacted).",u:"https://www.co.champaign.il.us/countyboard/countyboard.php"},
+{c:"sequestration",p:"state",t:"Emergency Response — IEMA Authority",a:"IL Emergency Management Agency",b:"SAFE CCS Act assigns emergency response to IEMA. Detailed operator plans required. Enhanced training/oversight per Satartia lessons.",u:"https://iema.illinois.gov/"},
+{c:"sequestration",p:"state",t:"Illinois Basin Storage — ~150 Gt",a:"IL State Geological Survey",b:"Mt. Simon Sandstone: 2,000-7,000 ft, Eau Claire Shale seal. ADM demonstrated 1 Mt+ successful injection. CarbonSAFE/RCSP characterization.",u:"https://isgs.illinois.edu/research/energy-resources/carbon-sequestration/"},
 {c:"capture",p:"state",t:"IL EPA Air Quality Permits",a:"Illinois EPA",b:"Construction Permits, Title V, FESOP. Chicago metro nonattainment for ozone impacts permitting.",u:"https://epa.illinois.gov/topics/air-quality/permits.html"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. ADM among first 45Q users. Ethanol plants primary candidates. SAFE CCS Act adds time/cost but doesn't disqualify.",u:"https://www.irs.gov/instructions/i8933"},
 ],
 // ─── INDIANA ───
 IN:[
-{c:"sequestration",p:"state",t:"IC 14-39-1 — Pore Space & CCS Framework (March 2022)",a:"Indiana Legislature",b:"Defines pore space (surface owner). CO₂ injection rights framework. Certificate of project completion relieves ALL operator liability. State assumes responsibility. Enacted 3 days before Wyoming's SF 47.",u:"https://www.in.gov/dnr/"},
-{c:"sequestration",p:"state",t:"Liability Transfer — $0.08/ton Trust Fund",a:"State of Indiana",b:"$0.08/ton CO₂ sequestered deposited in CO₂ Storage Facility Trust. Upon closure + EPA/state auth + certificate: state assumes all liability within 180 days. Among earliest state liability frameworks (March 2022).",u:"https://www.in.gov/dnr/"},
-{c:"sequestration",p:"classvi",t:"EPA Region 5 — Class VI UIC Permits",a:"EPA Region 5",b:"Indiana under EPA Region 5 administration. Not currently pursuing primacy. Wabash Carbon Services and other applications pending at EPA.",u:"https://www.epa.gov/uic"},
-{c:"capture",p:"state",t:"IDEM Air Quality Permits",a:"Indiana Dept. of Environmental Management",b:"Air quality permits for capture facilities. Indiana has significant ethanol and industrial CO₂ sources eligible for 45Q.",u:"https://www.in.gov/idem/"},
+{c:"sequestration",p:"state",t:"IC 14-39-1 — Pore Space & CCS Framework (March 2022)",a:"Indiana Legislature",b:"Defines pore space (surface owner). CO₂ injection rights framework. Certificate of project completion relieves ALL operator liability. State assumes responsibility. Enacted 3 days before Wyoming's SF 47.",u:"https://iga.in.gov/laws/2024/ic/titles/14"},
+{c:"sequestration",p:"state",t:"Liability Transfer — $0.08/ton Trust Fund",a:"State of Indiana",b:"$0.08/ton CO₂ sequestered deposited in CO₂ Storage Facility Trust. Upon closure + EPA/state auth + certificate: state assumes all liability within 180 days. Among earliest state liability frameworks (March 2022).",u:"https://www.in.gov/oed/indianas-energy-policy/gas/carbon-capture-utilization-and-storage/"},
+{c:"sequestration",p:"classvi",t:"EPA Region 5 — Class VI UIC Permits",a:"EPA Region 5",b:"Indiana under EPA Region 5 administration. Not currently pursuing primacy. Wabash Carbon Services and other applications pending at EPA.",u:"https://www.epa.gov/uic/class-vi-wells-used-geologic-sequestration-co2"},
+{c:"capture",p:"state",t:"IDEM Air Quality Permits",a:"Indiana Dept. of Environmental Management",b:"Air quality permits for capture facilities. Indiana has significant ethanol and industrial CO₂ sources eligible for 45Q.",u:"https://www.in.gov/idem/airpermit/"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. Indiana's liability framework + 45Q makes it competitive for Midwest CCS hub development.",u:"https://www.irs.gov/instructions/i8933"},
 ],
 // ─── COLORADO ───
 CO:[
-{c:"sequestration",p:"state",t:"SB 24-230 — CCS Regulatory Framework Direction",a:"Colorado Legislature",b:"Directed CDPHE and COGCC to develop CCS framework. Active Class VI rulemaking proceedings. Phase III primacy application — most advanced applicant among non-primacy states.",u:"https://leg.colorado.gov/"},
-{c:"sequestration",p:"classvi",t:"Phase III Primacy Application (COGCC/CDPHE)",a:"Colorado OGCC / CDPHE",b:"Colorado is the sole state at Phase III: draft regulations under development, legal review, public outreach scheduled. Expected to be next state granted primacy after 2025 cohort.",u:"https://cogcc.state.co.us/"},
-{c:"capture",p:"state",t:"CDPHE Air Quality Control Commission",a:"CDPHE",b:"Air quality permits for capture. Colorado has strict GHG reduction mandates (HB 19-1261: 50% by 2030, 90% by 2050). CCS identified as compliance pathway for industrial emitters.",u:"https://cdphe.colorado.gov/"},
+{c:"sequestration",p:"state",t:"SB 24-230 — CCS Regulatory Framework Direction",a:"Colorado Legislature",b:"Directed CDPHE and COGCC to develop CCS framework. Active Class VI rulemaking proceedings. Phase III primacy application — most advanced applicant among non-primacy states.",u:"https://leg.colorado.gov/bills/sb24-230"},
+{c:"sequestration",p:"classvi",t:"Phase III Primacy Application (COGCC/CDPHE)",a:"Colorado OGCC / CDPHE",b:"Colorado is the sole state at Phase III: draft regulations under development, legal review, public outreach scheduled. Expected to be next state granted primacy after 2025 cohort.",u:"https://ecmc.colorado.gov/programs/underground-injection-control/class-vi"},
+{c:"capture",p:"state",t:"CDPHE Air Quality Control Commission",a:"CDPHE",b:"Air quality permits for capture. Colorado has strict GHG reduction mandates (HB 19-1261: 50% by 2030, 90% by 2050). CCS identified as compliance pathway for industrial emitters.",u:"https://cdphe.colorado.gov/aqcc"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. Colorado's GHG mandates create strong demand. Denver Basin and Piceance Basin storage potential. Primacy expected to unlock development.",u:"https://www.irs.gov/instructions/i8933"},
 ],
 // ─── SOUTH DAKOTA ───
 SD:[
-{c:"pipeline",p:"state",t:"HB 1052 — Eminent Domain Ban for CO₂ Pipelines (March 2025)",a:"SD Legislature / Governor Rhoden",b:"Signed Mar 6, 2025. Senate 23-12. Prohibits CO₂ pipeline eminent domain. HJR 5001 would constitutionally enshrine ban. Culmination of 4-year grassroots movement against Summit.",u:"https://sdlegislature.gov/"},
-{c:"pipeline",p:"state",t:"PUC — Summit Pipeline Denied (April 2025)",a:"SD Public Utilities Commission",b:"PUC denied Summit's permit. Commissioners: 'we don't know the route or timeframes.' Navigator CO₂ cancelled $3B project Oct 2023 citing SD/IA unpredictability.",u:"https://puc.sd.gov/"},
-{c:"pipeline",p:"state",t:"2024 Referendum & Political Upheaval",a:"SD Voters",b:"Voters defeated compromise bill at ballot. 14 Republican incumbents lost primaries. Pipeline opponents elevated to leadership. OBBBA §41006 (federal FERC preemption) stripped from final bill.",u:"https://sdlegislature.gov/"},
-{c:"sequestration",p:"state",t:"Minimal CCS Framework — Transit State",a:"SD DENR / PUC",b:"No comprehensive CCS framework. No pore space statute. No liability mechanism. No state sequestration permitting. Primarily transit corridor for CO₂ to ND storage.",u:"https://denr.sd.gov/"},
-{c:"sequestration",p:"classvi",t:"EPA Region 8 — Class VI (if applicable)",a:"EPA Region 8",b:"No primacy, no application. SD not targeted as storage destination. Ethanol facilities eligible for 45Q but face infrastructure gap.",u:"https://www.epa.gov/uic"},
+{c:"pipeline",p:"state",t:"HB 1052 — Eminent Domain Ban for CO₂ Pipelines (March 2025)",a:"SD Legislature / Governor Rhoden",b:"Signed Mar 6, 2025. Senate 23-12. Prohibits CO₂ pipeline eminent domain. HJR 5001 would constitutionally enshrine ban. Culmination of 4-year grassroots movement against Summit.",u:"https://sdlegislature.gov/Session/Bill/25581"},
+{c:"pipeline",p:"state",t:"PUC — Summit Pipeline Denied (April 2025)",a:"SD Public Utilities Commission",b:"PUC denied Summit's permit. Commissioners: 'we don't know the route or timeframes.' Navigator CO₂ cancelled $3B project Oct 2023 citing SD/IA unpredictability.",u:"https://puc.sd.gov/Dockets/HydrocarbonPipeline/2024/HP24-001.aspx"},
+{c:"pipeline",p:"state",t:"2024 Referendum & Political Upheaval",a:"SD Voters",b:"Voters defeated compromise bill at ballot. 14 Republican incumbents lost primaries. Pipeline opponents elevated to leadership. OBBBA §41006 (federal FERC preemption) stripped from final bill.",u:"https://sdlegislature.gov/Session/Bills/97"},
+{c:"sequestration",p:"state",t:"Minimal CCS Framework — Transit State",a:"SD DENR / PUC",b:"No comprehensive CCS framework. No pore space statute. No liability mechanism. No state sequestration permitting. Primarily transit corridor for CO₂ to ND storage.",u:"https://danr.sd.gov/"},
+{c:"sequestration",p:"classvi",t:"EPA Region 8 — Class VI (if applicable)",a:"EPA Region 8",b:"No primacy, no application. SD not targeted as storage destination. Ethanol facilities eligible for 45Q but face infrastructure gap.",u:"https://www.epa.gov/uic/class-vi-wells-used-geologic-sequestration-co2"},
 {c:"sequestration",p:"federal",t:"Section 45Q Tax Credit (OBBBA)",a:"IRS / Treasury",b:"$85/ton (+PWA) / $180/ton DAC. 45Q billions were key argument FOR pipeline. Eminent domain ban may redirect investment to states with clearer pathways.",u:"https://www.irs.gov/instructions/i8933"},
 ]
 };
