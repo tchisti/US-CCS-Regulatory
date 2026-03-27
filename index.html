@@ -275,6 +275,12 @@ html[data-theme="light"] .stt{color:#261A0C}
 /* Tier btn active */
 html[data-theme="light"] .tier-btn.active{border-color:var(--gold);background:rgba(168,94,8,.1);color:var(--gold)}
 
+/* VERSION BADGE */
+.ver-badge{position:fixed;bottom:20px;left:16px;z-index:200;display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--card);border:1px solid var(--brd);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--tx3);box-shadow:0 2px 8px rgba(0,0,0,.15);pointer-events:none;user-select:none}
+.ver-tag{font-weight:700;color:var(--gold);letter-spacing:.5px}
+.ver-sep{opacity:.4}
+.ver-date{letter-spacing:.3px}
+
 /* THEME TOGGLE BUTTON */
 .theme-toggle{position:fixed;top:14px;right:16px;z-index:1000;display:flex;align-items:center;gap:7px;padding:7px 14px;background:var(--card);border:1px solid var(--brd);border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--tx2);transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
@@ -401,6 +407,7 @@ html[data-theme="light"] .tt-icon{background:radial-gradient(circle at 30% 30%,#
   <div class="disc">⚠️ This guide is for informational reference only and does not constitute legal, regulatory, or engineering advice. Regulations are subject to change. Always consult official regulatory agencies and qualified legal counsel for project-specific compliance requirements.</div>
 </footer>
 
+<div class="ver-badge"><span class="ver-tag">v2.0</span><span class="ver-sep">|</span><span class="ver-date">Mar 2026</span></div>
 <button class="stt" id="stt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
