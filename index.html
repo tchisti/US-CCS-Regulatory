@@ -227,9 +227,67 @@ footer .disc{max-width:700px;margin:0 auto;font-size:10px;color:var(--tx3);line-
 
 @media(max-width:768px){.geo-props{grid-template-columns:repeat(2,1fr)}.depth-label{width:80px}.geo-natcarb{flex-direction:column}.geo-card-head{flex-direction:column}}
 @media(max-width:480px){.depth-label{display:none}.geo-props{grid-template-columns:repeat(2,1fr)}}
+
+/* ─── LIGHT (GEOLOGICAL) THEME ─── */
+html[data-theme="light"]{
+  --bg:#F4EFE6;--card:#EBE4D5;--card2:#DDD4BE;--brd:#C5B49A;--brd2:#A89278;
+  --tx:#261A0C;--tx2:#5A4028;--tx3:#8A7050;
+  --gold:#A85E08;--green:#1A6040;--blue:#1A4878;--purple:#4E1E86;
+  --pink:#A82458;--orange:#B84A10;--red:#A41E1E;--teal:#147060;
+  --cap:#147060;--pip:#1A4878;--seq:#4E1E86;
+}
+/* Hero gradient readable on sand bg */
+html[data-theme="light"] .hero h1{background:linear-gradient(135deg,#261A0C 0%,#6B3E18 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme="light"] .hero::before{background:radial-gradient(circle,rgba(168,94,8,.14) 0%,transparent 70%)}
+/* Nav sticky bg */
+html[data-theme="light"] .nav{background:var(--bg)}
+/* Depth bar text (was white on dark bars) */
+html[data-theme="light"] .depth-bar .depth-ft{color:rgba(38,26,12,.7)}
+/* Age badge */
+html[data-theme="light"] .geo-age{background:rgba(38,26,12,.06);border-color:var(--brd)}
+/* NATCARB panel tint */
+html[data-theme="light"] .geo-natcarb{background:rgba(26,72,120,.07);border-color:rgba(26,72,120,.2)}
+html[data-theme="light"] .geo-natcarb-text strong{color:var(--blue)}
+html[data-theme="light"] .geo-natcarb-link.blue{background:rgba(26,72,120,.1);border-color:rgba(26,72,120,.25);color:var(--blue)}
+html[data-theme="light"] .geo-natcarb-link.blue:hover{background:rgba(26,72,120,.2)}
+html[data-theme="light"] .geo-natcarb-link.purple{background:rgba(78,30,134,.08);border-color:rgba(78,30,134,.22);color:var(--purple)}
+html[data-theme="light"] .geo-natcarb-link.purple:hover{background:rgba(78,30,134,.18)}
+/* Rock type badges */
+html[data-theme="light"] .geo-type.sandstone{background:rgba(184,74,16,.1);color:#B84A10;border-color:rgba(184,74,16,.22)}
+html[data-theme="light"] .geo-type.carbonate{background:rgba(26,72,120,.1);color:#1A4878;border-color:rgba(26,72,120,.22)}
+html[data-theme="light"] .geo-type.shale{background:rgba(26,96,64,.1);color:#1A6040;border-color:rgba(26,96,64,.22)}
+html[data-theme="light"] .geo-type.dolomite{background:rgba(78,30,134,.1);color:#4E1E86;border-color:rgba(78,30,134,.22)}
+html[data-theme="light"] .geo-seal-badge{background:rgba(26,96,64,.12);color:#1A6040;border-color:rgba(26,96,64,.25)}
+/* Reg category tags */
+html[data-theme="light"] .rtag.capture{background:rgba(20,112,96,.11);color:#147060}
+html[data-theme="light"] .rtag.pipeline{background:rgba(26,72,120,.11);color:#1A4878}
+html[data-theme="light"] .rtag.sequestration{background:rgba(78,30,134,.11);color:#4E1E86}
+html[data-theme="light"] .rtag.federal{background:rgba(78,30,134,.09);color:#4E1E86}
+html[data-theme="light"] .rtag.state{background:rgba(26,96,64,.09);color:#1A6040}
+html[data-theme="light"] .rtag.classvi{background:rgba(168,94,8,.1);color:#A85E08}
+/* State card primacy badges */
+html[data-theme="light"] .pbadge.g{background:rgba(26,96,64,.12);color:#1A6040;border-color:rgba(26,96,64,.25)}
+html[data-theme="light"] .pbadge.e{background:rgba(78,30,134,.12);color:#4E1E86;border-color:rgba(78,30,134,.25)}
+html[data-theme="light"] .pbadge.r{background:rgba(184,74,16,.12);color:#B84A10;border-color:rgba(184,74,16,.25)}
+html[data-theme="light"] .pbadge.p{background:rgba(26,72,120,.12);color:#1A4878;border-color:rgba(26,72,120,.25)}
+/* Scroll-to-top button — icon color on gold bg */
+html[data-theme="light"] .stt{color:#261A0C}
+/* Tier btn active */
+html[data-theme="light"] .tier-btn.active{border-color:var(--gold);background:rgba(168,94,8,.1);color:var(--gold)}
+
+/* THEME TOGGLE BUTTON */
+.theme-toggle{position:fixed;top:14px;right:16px;z-index:1000;display:flex;align-items:center;gap:7px;padding:7px 14px;background:var(--card);border:1px solid var(--brd);border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--tx2);transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold)}
+.tt-icon{width:13px;height:13px;border-radius:50%;flex-shrink:0;transition:all .25s}
+html:not([data-theme="light"]) .tt-icon{background:radial-gradient(circle at 35% 35%,#FDE68A 20%,#F59E0B 70%,#D97706 100%);box-shadow:0 0 7px rgba(245,158,11,.5)}
+html[data-theme="light"] .tt-icon{background:radial-gradient(circle at 30% 30%,#5A7AB8 0%,#1A2A50 60%);box-shadow:0 0 5px rgba(26,42,80,.3)}
 </style>
+<script>(function(){var t=localStorage.getItem('ccs-theme');if(t)document.documentElement.dataset.theme=t;})()</script>
 </head>
 <body>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">
+  <span class="tt-icon"></span><span class="tt-label">Light</span>
+</button>
 
 <header class="hero">
   <div class="series">★ North American CCS Regulatory Series — United States</div>
@@ -716,6 +774,22 @@ function bindEvents(){
   window.addEventListener('scroll',()=>sb.classList.toggle('v',window.scrollY>400));
 }
 init();
+
+function toggleTheme(){
+  const h=document.documentElement;
+  const goLight=h.dataset.theme!=='light';
+  h.dataset.theme=goLight?'light':'dark';
+  localStorage.setItem('ccs-theme',h.dataset.theme);
+  document.getElementById('themeToggle').querySelector('.tt-label').textContent=goLight?'Dark':'Light';
+}
+// Sync toggle button label with saved/current theme
+(function(){
+  const t=document.documentElement.dataset.theme||'dark';
+  window.addEventListener('DOMContentLoaded',function(){
+    const btn=document.getElementById('themeToggle');
+    if(btn)btn.querySelector('.tt-label').textContent=t==='light'?'Dark':'Light';
+  });
+})();
 </script>
 </body>
 </html>
